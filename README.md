@@ -35,4 +35,4 @@ A Pages workflow is included under `.github/workflows/pages.yml`. After the repo
 
 ## Content policy
 
-The public site intentionally excludes confidential and under-review work. The profile data was reviewed on 24 Aug 2026.
+The public site intentionally excludes confidential and under-review work. The profile data was reviewed on 4 Dec 2026.
