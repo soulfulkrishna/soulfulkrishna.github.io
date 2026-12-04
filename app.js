@@ -77,15 +77,15 @@ function atlas(){
 }
 
 function renderOutputs(){
-  const featured=$('#featuredOutputs'); if(featured) featured.innerHTML=D.outputs.filter(o=>o.featured).slice(0,8).map(outputCard).join('');
+  const featured=$('#featuredOutputs'); if(featured) featured.innerHTML=D.outputs.filter(o=>o.featured).slice(0,12).map(outputCard).join('');
   const full=$('#fullOutputs'); if(full) buildFullOutputs('all');
   const filters=$('#outputFilters'); if(filters){$$('button',filters).forEach(b=>b.addEventListener('click',()=>{$$('button',filters).forEach(x=>x.classList.remove('active'));b.classList.add('active');buildFullOutputs(b.dataset.filter)}))}
 }
 function statusClass(s){return s==='preprint'?'status-preprint':s==='accepted'?'status-accepted':s==='presented'?'status-presented':''}
-function outputCard(o){return `<article class="output-card"><div><div class="output-meta"><span><i class="status-dot ${statusClass(o.status)}"></i>${o.status}</span><span>${o.year} · ${o.type}</span></div><h3>${o.title}</h3><div class="venue">${o.venue}</div><p class="note">${o.note}</p></div><div class="output-actions"><a href="${o.href}" target="_blank" rel="noopener">PUBLIC RECORD ↗</a>${o.code?`<a href="${o.code}" target="_blank" rel="noopener">CODE ↗</a>`:''}</div></article>`}
+function outputCard(o){return `<article class="output-card"><div><div class="output-meta"><span><i class="status-dot ${statusClass(o.status)}"></i>${o.status}</span><span>${o.year} · ${o.type}</span></div><h3>${o.title}</h3><div class="venue">${o.venue}</div><p class="note">${o.note}</p></div><div class="output-actions"><a href="${o.href}" target="_blank" rel="noopener">${o.recordLabel||"PUBLIC RECORD"} ↗</a>${(o.links||[]).map(l=>`<a href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}${o.code?`<a href="${o.code}" target="_blank" rel="noopener">CODE ↗</a>`:''}</div></article>`}
 function buildFullOutputs(filter){
   const el=$('#fullOutputs'); if(!el)return; const arr=D.outputs.filter(o=>filter==='all'||o.type===filter||o.status===filter||o.theme===filter).sort((a,b)=>b.year-a.year||a.title.localeCompare(b.title));
-  el.innerHTML=arr.map(o=>`<article class="full-output-row" id="${o.id}"><div class="year">${o.year}</div><div class="kind"><i class="status-dot ${statusClass(o.status)}"></i>${o.status}<br>${o.type}</div><div><h3>${o.title}</h3><p>${o.venue}</p><p style="margin-top:6px">${o.authors}</p><p style="margin-top:8px">${o.note}</p></div><div class="links"><a href="${o.href}" target="_blank">record ↗</a>${o.code?`<a href="${o.code}" target="_blank">code ↗</a>`:''}</div></article>`).join('') || '<p class="dim">No public outputs in this filter.</p>';
+  el.innerHTML=arr.map(o=>`<article class="full-output-row" id="${o.id}"><div class="year">${o.year}</div><div class="kind"><i class="status-dot ${statusClass(o.status)}"></i>${o.status}<br>${o.type}</div><div><h3>${o.title}</h3><p>${o.venue}</p><p style="margin-top:6px">${o.authors}</p><p style="margin-top:8px">${o.note}</p></div><div class="links"><a href="${o.href}" target="_blank">${o.recordLabel||"record"} ↗</a>${(o.links||[]).map(l=>`<a href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}${o.code?`<a href="${o.code}" target="_blank">code ↗</a>`:''}</div></article>`).join('') || '<p class="dim">No public outputs in this filter.</p>';
 }
 
 function trajectory(){
@@ -125,7 +125,7 @@ function policyNetwork(){
 function cv(){
  const ex=$('#cvExperience');if(ex)ex.innerHTML=D.experience.map(e=>`<div class="cv-entry"><time>${e.span}</time><div><h3>${e.org}</h3><h4>${e.role}</h4><p>${e.description}</p></div></div>`).join('');
  const ed=$('#cvEducation');if(ed)ed.innerHTML=D.education.map(e=>`<div class="cv-entry"><time>${e.span}</time><div><h3>${e.degree} · ${e.field}</h3><h4>${e.institution}</h4><p>${e.score} · ${e.status}</p></div></div>`).join('');
- const out=$('#cvOutputs');if(out)out.innerHTML=D.outputs.filter(o=>o.type!=='talk').sort((a,b)=>b.year-a.year).map(o=>`<div class="cv-entry"><time>${o.year}</time><div><h3><a href="${o.href}">${o.title}</a></h3><h4>${o.venue}</h4><p>${o.authors}</p></div></div>`).join('');
+ const out=$('#cvOutputs');if(out)out.innerHTML=D.outputs.slice().sort((a,b)=>b.year-a.year).map(o=>`<div class="cv-entry"><time>${o.year}</time><div><h3><a href="${o.href}">${o.title}</a></h3><h4>${o.venue} · ${o.status}</h4><p>${o.authors}</p></div></div>`).join('');
  const sk=$('#cvSkills');if(sk)sk.innerHTML=Object.entries(D.skills).map(([k,v])=>`<div class="cv-entry"><time>${k}</time><div><p>${v.join(' · ')}</p></div></div>`).join('');
 }
 
